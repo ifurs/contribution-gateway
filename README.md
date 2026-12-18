@@ -32,7 +32,7 @@ Contribution Gateway does exactly that, and nothing fuzzy:
 
 - **Deterministic rules about the contribution, not the person.** No AI guessing, no account-age or profile scoring.
 - **Contributor-friendly.** Every failure says how to fix it, and the check re-runs on every edit.
-- **Works in public repos after December 2, 2026,** when GitHub [blocks `pull_request_target` by default](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/). The recommended setup doesn't use that trigger.
+- **Works in public repos, where GitHub has [blocked `pull_request_target` by default](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/) since December 2, 2026.** The recommended setup doesn't use that trigger.
 - **Safe to require for merging.** It never runs PR code, it reads its policy from the base branch, and it has protections against a PR faking or disabling its check.
 
 ## What it looks like
@@ -197,7 +197,7 @@ every 15 minutes ─▶ "Contribution gateway" sweep
 
 The sweep still gives those PRs a result. GitHub turns off scheduled workflows in public repos after 60 days without activity, so look at the Actions tab now and then. You can also re-check one PR by hand: Actions → "Contribution gateway" → Run workflow.
 
-**Single-workflow mode.** [examples/single-workflow.yml](examples/single-workflow.yml) runs on `pull_request_target`. It's simpler, and fine for private repositories. In public repositories it's blocked from December 2, 2026 unless an Actions event policy allows it for that workflow file. Its result is the job's own check (`gate`), which a PR can imitate, so don't make `gate` a required check. There's also no sweep and no per-PR budget in this mode.
+**Single-workflow mode.** [examples/single-workflow.yml](examples/single-workflow.yml) runs on `pull_request_target`. It's simpler, and fine for private repositories. In public repositories it's blocked by default since December 2, 2026, unless an Actions event policy allows it for that workflow file. A blocked run ends in `startup_failure` with 0 jobs and adds no check to the PR, so the gate silently doesn't run. Its result is the job's own check (`gate`), which a PR can imitate, so don't make `gate` a required check. There's also no sweep and no per-PR budget in this mode.
 
 ## Security model
 

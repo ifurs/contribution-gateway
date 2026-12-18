@@ -1,7 +1,8 @@
 # Copy to .github/workflows/contribution-gateway.yml
 #
-# Single-workflow mode. Simple, but from December 2, 2026 GitHub blocks pull_request_target
+# Single-workflow mode. Simple, but since December 2, 2026 GitHub blocks pull_request_target
 # in public repositories unless an Actions event policy allows it for this workflow file.
+# A blocked run ends in startup_failure with 0 jobs and adds no check to the pull request.
 # For public repositories, prefer the two-workflow setup in examples/two-workflow/.
 #
 # The result is this job's own check ("gate"). A pull request can add its own workflow with a

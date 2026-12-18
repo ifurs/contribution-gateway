@@ -33729,7 +33729,7 @@ async function resolveTargets(eventName, payload, inputNumber, lookup) {
     return { numbers, report: "status", sweep: true };
   }
   throw new Error(
-    `"${eventName}" events are not supported; use pull_request_target, or workflow_run with a pull_request trigger workflow`
+    `"${eventName}" events are not supported; use workflow_run after a pull_request workflow (two-workflow mode), or pull_request_target where an Actions event policy allows it`
   );
 }
 function statusDescription(text) {
@@ -34077,7 +34077,7 @@ async function run(ctx = fromActions()) {
   } catch (e) {
     if (status(e) === 403) {
       throw new Error(
-        "GitHub refused a write (403). Grant `issues: write`, `pull-requests: write` and, for workflow_run, `statuses: write`. For pull requests from forks, run this action on `pull_request_target` or `workflow_run`, not `pull_request`.",
+        "GitHub refused a write (403). Grant `issues: write`, `pull-requests: write` and, for workflow_run, `statuses: write`. A `pull_request` run from a fork gets a read-only token, so for fork PRs use two-workflow mode: run this action on `workflow_run` after a `pull_request` workflow (examples/two-workflow). `pull_request_target` works only where an Actions event policy allows it, since GitHub blocks it by default in public repositories.",
         { cause: e }
       );
     }
