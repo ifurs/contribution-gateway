@@ -90,7 +90,8 @@ export async function resolveTargets(
   }
 
   throw new Error(
-    `"${eventName}" events are not supported; use pull_request_target, or workflow_run with a pull_request trigger workflow`,
+    `"${eventName}" events are not supported; use workflow_run after a pull_request workflow (two-workflow mode), ` +
+      "or pull_request_target where an Actions event policy allows it",
   );
 }
 

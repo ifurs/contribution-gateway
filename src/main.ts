@@ -154,7 +154,9 @@ export async function run(ctx: RunContext = fromActions()): Promise<void> {
     if (httpStatus(e) === 403) {
       throw new Error(
         "GitHub refused a write (403). Grant `issues: write`, `pull-requests: write` and, for workflow_run, `statuses: write`. " +
-          "For pull requests from forks, run this action on `pull_request_target` or `workflow_run`, not `pull_request`.",
+          "A `pull_request` run from a fork gets a read-only token, so for fork PRs use two-workflow mode: run this action on " +
+          "`workflow_run` after a `pull_request` workflow (examples/two-workflow). `pull_request_target` works only where an " +
+          "Actions event policy allows it, since GitHub blocks it by default in public repositories.",
         { cause: e },
       );
     }
